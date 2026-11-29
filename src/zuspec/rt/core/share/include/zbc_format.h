@@ -510,7 +510,7 @@ typedef struct {
     uint32_t   kind;  /* index in ScopeKind order */
     uint32_t   parent;  /* 0xFFFFFFFF = none */
     uint32_t   node;
-    uint32_t   _pad;
+    uint32_t   select;  /* SELECT_BRANCH: its select's first branch scope + 1; 0 = none (bug 26) */
 } zbc_actscope;
 
 /* zbc_actsite: One traversal site (16 bytes; ACT section). */
