@@ -553,7 +553,7 @@ typedef struct {
 
 /* zbc_actcon: One cone constraint (40 bytes; ACT section). */
 typedef struct {
-    uint32_t   kind;  /* 0 type, 1 activity, 2 with, 3 comp */
+    uint32_t   kind;  /* 0 type, 1 activity, 2 with, 3 comp, 4 infer, 5 flow */
     uint32_t   owner;
     uint32_t   scope;  /* 0xFFFFFFFF = none */
     uint32_t   site;  /* 0xFFFFFFFF = none */
