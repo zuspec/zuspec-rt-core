@@ -461,7 +461,7 @@ typedef struct {
     uint32_t   size;  /* object slots */
     uint32_t   root;  /* string */
     uint32_t   type;  /* string: root action type */
-    uint32_t   flags;  /* bit 0: lookahead */
+    uint32_t   flags;  /* bit 0: lookahead; bit 1: shape0 ends with same-object ties */
     uint32_t   node0;
     uint32_t   n_nodes;
     uint32_t   scope0;
@@ -476,7 +476,7 @@ typedef struct {
     uint32_t   n_names;
     uint32_t   init0;
     uint32_t   n_init;
-    uint32_t   _pad;
+    uint32_t   shape0;  /* u32 list: the shapes an arrangement reads (G7), 0 = none; its first word counts the streams partnered through them */
 } zbc_act;
 
 /* zbc_actnode: One action node of an activation (88 bytes; ACT section). ``addr0`` indexes the u32 lists at ``n`` then ``n`` quads (space string, addr slot, size slot, permanent slot or 0xFFFFFFFF) of the node's address claims, which the run's ledger keeps apart; list index 0 never holds them. A contiguous claim has addr slot 0xFFFFFFFF; after the quads come ``m`` then, per contiguous claim, its quad index, alignment slot (or 0xFFFFFFFF), ``$addr`` slot the run writes the placed address to (or 0xFFFFFFFF; F7.4b), ``k`` and ``k`` (trait field string, slot) pairs (F7.3e). ``sinfer0`` indexes ``n`` then, per state input, its ref string, ``m`` and ``m`` (instance, ``k``, ``k`` hidden node ids) groups (M9a5c); after them, in the same form, the inferred stream partners per unpaired stream reference (M9a6b). */
@@ -553,7 +553,7 @@ typedef struct {
 
 /* zbc_actcon: One cone constraint (40 bytes; ACT section). */
 typedef struct {
-    uint32_t   kind;  /* 0 type, 1 activity, 2 with, 3 comp */
+    uint32_t   kind;  /* 0 type, 1 activity, 2 with, 3 comp, 4 infer, 5 flow */
     uint32_t   owner;
     uint32_t   scope;  /* 0xFFFFFFFF = none */
     uint32_t   site;  /* 0xFFFFFFFF = none */
